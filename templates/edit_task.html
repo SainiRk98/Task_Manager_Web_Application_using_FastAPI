@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Task</title>
+  <style>
+    body { font-family: Arial; background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 420px; }
+    h2 { margin-top: 0; color: #333; }
+    input, textarea, select { width: 100%; padding: 9px; margin: 6px 0 14px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    button { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #45a049; }
+    a { margin-left: 1rem; color: #999; text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Edit Task</h2>
+    <form method="post" action="/tasks/edit/{{ task.id }}">
+      <label style="font-size:0.85rem;color:#555;">Title</label>
+      <input type="text" name="title" value="{{ task.title }}" required />
+      <label style="font-size:0.85rem;color:#555;">Description</label>
+      <textarea name="description" rows="3" required>{{ task.description }}</textarea>
+      <label style="font-size:0.85rem;color:#555;">Due Date</label>
+      <input type="date" name="due_date" value="{{ task.due_date }}" required />
+      <label style="font-size:0.85rem;color:#555;">Status</label>
+      <select name="status">
+        <option value="pending" {% if task.status == "pending" %}selected{% endif %}>Pending</option>
+        <option value="in-progress" {% if task.status == "in-progress" %}selected{% endif %}>In Progress</option>
+        <option value="completed" {% if task.status == "completed" %}selected{% endif %}>Completed</option>
+      </select>
+      <button type="submit">Update Task</button>
+      <a href="/dashboard">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>

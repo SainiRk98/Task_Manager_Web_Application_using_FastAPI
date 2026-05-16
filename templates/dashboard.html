@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial; background: #f0f2f5; margin: 0; padding: 0; }
+    nav { background: #333; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: #ccc; text-decoration: none; }
+    .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+    h2 { margin-top: 0; color: #333; }
+    input, textarea, select { width: 100%; padding: 9px; margin: 6px 0 12px; border: 1px solid #ddd; border-radius: 4px; }
+    .form-row { display: flex; gap: 1rem; }
+    .form-row > div { flex: 1; }
+    button.submit { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button.submit:hover { background: #45a049; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: #f5f5f5; color: #555; }
+    .badge { padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+    .pending { background: #fff3cd; color: #856404; }
+    .in-progress { background: #cce5ff; color: #004085; }
+    .completed { background: #d4edda; color: #155724; }
+    .btn-edit { padding: 5px 12px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 0.85rem; }
+    .btn-delete { padding: 5px 12px; background: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+    .no-tasks { text-align: center; color: #999; padding: 2rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span>👋 Welcome, <strong>{{ username }}</strong></span>
+    <a href="/logout">Logout</a>
+  </nav>
+
+  <div class="container">
+    <!-- Create Task Form -->
+    <div class="card">
+      <h2>Create New Task</h2>
+      <form method="post" action="/tasks/create">
+        <input type="text" name="title" placeholder="Task Title" required />
+        <textarea name="description" placeholder="Description" rows="3" required></textarea>
+        <div class="form-row">
+          <div>
+            <label style="font-size:0.85rem;color:#555;">Due Date</label>
+            <input type="date" name="due_date" required />
+          </div>
+          <div>
+            <label style="font-size:0.85rem;color:#555;">Status</label>
+            <select name="status">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit">Add Task</button>
+      </form>
+    </div>
+
+    <!-- Task List -->
+    <div class="card">
+      <h2>My Tasks</h2>
+      {% if tasks %}
+      <table>
+        <thead>
+          <tr><th>Title</th><th>Description</th><th>Due Date</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for task in tasks %}
+          <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+            <td>{{ task.due_date }}</td>
+            <td><span class="badge {{ task.status }}">{{ task.status }}</span></td>
+            <td>
+              <a href="/tasks/edit/{{ task.id }}" class="btn-edit">Edit</a>
+              <form method="post" action="/tasks/delete/{{ task.id }}" style="display:inline;">
+                <button type="submit" class="btn-delete" onclick="return confirm('Delete this task?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="no-tasks">No tasks yet. Create one above!</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
